@@ -18,6 +18,7 @@ a full-screen terminal interface, or as commands.
 - [Targets](Targets): YouTube, Shorts, Reels, TikTok and shapes of your own
 - [Title cards](Cards): styles, thumbnails, and making your own
 - [Voices](Character-voices): setting up and using character voices
+- [Comic pages](Comic-pages): panels and speech bubbles from a scene or from screenshots
 
 ## Afterwards
 

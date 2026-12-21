@@ -25,7 +25,11 @@ folder.
 | `targets [SCENE]` | what films can be made for, or what a scene is made for: [targets.md](Targets) |
 | `render SCENE [--target NAME\|--all] [--draft] [--open] [--captions burn\|file\|none] [--jobs N] [--out FILE]` | makes the film; `--jobs` is how many cuts are drawn at once, one per core unless you say |
 | `link SCENE [URL] [--target NAME] [--forget]` | where a film was uploaded |
+| `comic new SCENE [PICTURE…]` | makes [comic pages](Comic-pages) from the scene's views and lines, or from pictures |
+| `comic draw SCENE` | draws its pages for its website, and writes the website files again |
+| `comic list SCENE` | its pages, with how many panels and bubbles |
 | `export [SCENE\|PROJECT]` | writes the [files for other programs](Files-for-other-programs) again |
+| `pressroom [SCENE\|PROJECT] --site FOLDER [--program P] [--film] [--refresh] [--offline]` | writes those files, then has Pressroom make or update the pages in that site |
 | `voice list` | the characters that have voices, where from, and any credit they need |
 | `voice sources` | what voices can be cast from: [voices.md](Character-voices#when-they-all-sound-the-same) |
 | `voice people [donated\|accents\|FOLDER] [--pitch P] [--accent A] [--sex S]` | who is in a library |
@@ -34,6 +38,7 @@ folder.
 | `voice audition WHO --from SOURCE [--pitch P] [--accent A] [--sex S] [--add]` | the same, by another model or from recorded people; `--add` keeps the ones there are |
 | `voice play WHO [MOOD] [NUMBER\|kept]` | plays them |
 | `voice keep WHO MOOD NUMBER\|FILE` | makes one of them the clip |
+| `voice stop` | unloads the speech models now, instead of 10 minutes after the last job |
 | `config [set KEY VALUE ...\|get KEY\|path\|init]` | shows or changes the config |
 | `clean [PROJECT[/SCENE]]` | empties the cache |
 | nothing, or `gui [SCENE]` | [the window](The-window) |
@@ -142,6 +147,7 @@ cutaway config
 | `root` | projects and shared voices | nothing works until it is |
 | `cache` | everything that can be made again | `cache`, beside the config |
 | `models` | the speech models | `models`, beside the config |
+| `voice_idle` | minutes the speech models stay loaded after the last job; 0 loads them for every job | `10` |
 
 `$CUTAWAY_ROOT`, `$CUTAWAY_CACHE` and `$CUTAWAY_MODELS` win over the file.
 `$CUTAWAY_HOME` moves the application's own folder.

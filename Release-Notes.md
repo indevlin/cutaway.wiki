@@ -1,8 +1,28 @@
 # cutaway CHANGELOG
 
-Last updated: 20261218
+Last updated: 20261221
 
 ---
+
+## Released in 20261221
+
+### Changed: the window is built on indevlin-appkit
+- The window's frame, its look, Help, the `help` command and the debug log come from [indevlin-appkit](https://github.com/indevlin/indevlin-appkit), a submodule in `vendor/indevlin-appkit`, shared with Pressroom, Proprietor and Indevlin Game Studio. Clone with `--recurse-submodules`, or run `git submodule update --init` in a copy that has none.
+- Cutaway keeps its colours. In light colours the buttons' and the tree's icons are drawn dark; they were drawn in the dark colours' ink. The drop-down arrow and the tree's arrows follow the colours too, and the Help window shows typographic quotes.
+
+### Added
+- **Scene > Export to Pressroom site…** asks which site (remembered for each project), writes the website files and runs Pressroom on them. `cutaway pressroom SCENE --site FOLDER` does the same from a terminal.
+- Chatterbox (Resemble AI, MIT) can speak a voice's lines: `speaker: chatterbox` in voice.yaml, with `act` on a mood for how much it acts. English and 22 other languages, in 8 GB. `scripts/install-voices.sh --chatterbox` sets it up.
+- The first sound played asks which program plays it, and keeps the choice; **View → Audio player…** changes it.
+- Comic pages: made from a scene's views and lines, or from pictures such as screenshots (`cutaway comic new`), arranged in the window by dragging panels, bubbles, captions and sound effects, and kept in a file beside the panels to reopen. `cutaway comic draw` draws them for the scene's website, where Pressroom makes them an episode.
+- `music` in scene.yaml lays tracks under parts, fading in and out, looping, and dropping while anyone speaks.
+- Tests run on Linux, Windows and macOS on every push to dev and main.
+
+### Changed
+- The speech models stay loaded between jobs, for 10 minutes after the last one (`voice_idle` in the config; 0 for the old way). `cutaway voice stop` unloads them now.
+
+### Fixed
+- `cutaway export SCENE` works before the config's root is set.
 
 ## Released in 20261218
 

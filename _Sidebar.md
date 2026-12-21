@@ -15,6 +15,7 @@
 - [Targets](Targets)
 - [Title cards](Cards)
 - [Voices](Character-voices)
+- [Comic pages](Comic-pages)
 
 **Afterwards**
 
